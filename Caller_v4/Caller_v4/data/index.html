@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caller Configuration</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>CALLER CONFIGURATION</h1>
+        <div class="nav-menu">
+          <ul class="menu-list">
+            <li>
+              <a onclick="showContent('network'), getNetwork()" href="#"
+                >Network</a
+              >
+            </li>
+            <li>
+              <a onclick="showContent('ioStatus'), getIOStatus()" href="#"
+                >I/O Status</a
+              >
+            </li>
+            <li>
+              <a onclick="showContent('function'), functionSetup()" href="#"
+                >Function</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div id="time-display" class="time-display"></div>
+      </header>
+      <div class="main-body">
+        <div class="main-content">
+          <div id="network" class="content">
+            <div>
+              <form
+                class="form-config-wifi"
+                action="/submit"
+                method="POST"
+                onsubmit="return validatePassword()"
+              >
+                <h2>WiFi Configuration</h2>
+                <div>
+                  <label for="wifiname">WiFi Name</label>
+                  <input type="text" id="wifiname" name="wifiname" required />
+                </div>
+                <div>
+                  <label for="ipaddr">IP Address</label>
+                  <input type="text" id="ipaddr" name="ipaddr" required />
+                </div>
+                <div>
+                  <label for="gateway">Gateway Address</label>
+                  <input type="text" id="gateway" name="gateway" required />
+                </div>
+                <div>
+                  <label for="wifipassword">WiFi Password</label>
+                  <input
+                    type="password"
+                    id="wifipassword"
+                    name="wifipassword"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="confirmpassword">Confirm Password</label>
+                  <input
+                    type="password"
+                    id="confirmpassword"
+                    name="confirmpassword"
+                    required
+                  />
+                </div>
+                <button class="btn-submit" type="submit">Confirm</button>
+              </form>
+              <div class="mode-info">
+                <div class="mode-ap">
+                  <p class="mode">Mode: Access Point</p>
+                  <p>WiFi: <span id="apwifiName"></span></p>
+                  <p>IP Address: <span id="apIpAddr"></span></p>
+                  <p>MAC: <span id="apMacAddr"></span></p>
+                </div>
+                <div class="mode-sta">
+                  <p class="mode">Mode: Station</p>
+                  <p>WiFi: <span id="staWifiName"></span></p>
+                  <p>IP Address: <span id="staIpAddr"></span></p>
+                  <p>MAC: <span id="staMacAddr"></span></p>
+                  <p>Strength: <span id="staSignalStrength"></span> dBm</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="ioStatus" class="content active">
+            <div class="callerInfor">
+              <label>Caller Name:</label>
+              <input type="text" id="callerName" name="callerName" />
+              <button
+                  type="button"
+                  id="btnSavecallerName"
+                  class="button"
+                  onclick="saveNameCaller()"
+                >
+                  Save
+              </button>
+            </div>
+            <div class="info-container">
+              <div class="btn-container">
+                <div class="btnInfor">
+                  <div>
+                    <label>Button 1</label>
+                    <span id="btn1State" class="led off"></span>
+                  </div>
+                  <div>
+                    <label>ID:</label>
+                    <input type="text" id="btn1ID" name="btn1ID" />
+                    <button
+                      type="button"
+                      id="btn1Save"
+                      class="button"
+                      onclick="saveButton(event)"
+                    >
+                      Save
+                    </button>
+                  </div>
+                  <div>
+                    <label>Enable for Task</label>
+                    <label class="switch">
+                      <input
+                        type="checkbox"
+                        id="btn1Enable"
+                        name="btn1Enable"
+                        onchange="btnEnableforTask(event)"
+                      />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="btnInfor">
+                  <div>
+                    <label>Button 2</label>
+                    <span id="btn2State" class="led off"></span>
+                  </div>
+                  <div>
+                    <label>ID:</label>
+                    <input type="text" id="btn2ID" name="btn2ID" />
+                    <button
+                      type="button"
+                      id="btn2Save"
+                      class="button"
+                      onclick="saveButton(event)"
+                    >
+                      Save
+                    </button>
+                  </div>
+                  <div>
+                    <label>Enable for Task</label>
+                    <label class="switch">
+                      <input
+                        type="checkbox"
+                        id="btn2Enable"
+                        name="btn2Enable"
+                        onchange="btnEnableforTask(event)"
+                      />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="console-log" id="consoleLog"></div>
+            </div>
+          </div>
+          <div id="function" class="content">
+            <div class="mode-toggle">
+              <button class="mode-button" onclick="switchToSingleMode()">
+                Single Mode
+              </button>
+              <button class="mode-button" onclick="switchToSystemMode()">
+                System Mode
+              </button>
+            </div>
+            <div id="singleModeContent" class="mode-content active">
+              <h3 class="centered-heading">Single Mode</h3>
+              <form class="apiForm">
+                <div>
+                  <label>Active Check:</label>
+                  <label class="switch">
+                    <input
+                      type="checkbox"
+                      id="singleModeCheck"
+                      name="singleModeCheck"
+                      onchange="toggleFormElements()"
+                    />
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div>
+                  <label for="apiUrl">API URL:</label>
+                  <input type="text" id="apiUrl" name="apiUrl" required />
+                </div>
+                <div>
+                  <label>Select Button:</label>
+                  <select
+                    id="buttonSelect"
+                    name="buttonSelect"
+                    oninput="jsonChange()"
+                    onchange="buttonSelectChange()"
+                    required
+                  >
+                    <option value="Button 1">Button 1</option>
+                    <option value="Button 2">Button 2</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Task Type:</label>
+                  <input
+                    type="text"
+                    id="taskType"
+                    name="taskType"
+                    oninput="jsonChange()"
+                    required
+                  />
+                </div>
+                <div class="position-buttons">
+                  <button
+                    type="button"
+                    id="addPosition"
+                    onclick="addPositionField()"
+                  >
+                    Add Position
+                  </button>
+                  <button
+                    type="button"
+                    id="removePosition"
+                    onclick="removePositionField()"
+                  >
+                    Remove Position
+                  </button>
+                </div>
+                <div id="position-fields-container"></div>
+                <div>
+                  <label>JSON format:</label>
+                  <textarea
+                    id="jsonFormat"
+                    name="jsonFormat"
+                    readonly
+                  ></textarea>
+                </div>
+                <button
+                  type="button"
+                  class="button"
+                  onclick="saveJson()"
+                  disabled
+                >
+                  Save
+                </button>
+              </form>
+            </div>
+            <div id="systemModeContent" class="mode-content">
+              <h3 class="centered-heading">System Mode</h3>
+              <form class="apiForm">
+                <div>
+                  <label>Active Check:</label>
+                  <label class="switch">
+                    <input
+                      type="checkbox"
+                      id="systemModeCheck"
+                      name="systemModeCheck"
+                      onchange="toggleFormElements()"
+                    />
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div>
+                  <label for="ipBroker">IP Address:</label>
+                  <input type="text" id="ipBroker" name="ipBroker" required />
+                </div>
+                <div id="button1" class="button-group">
+                  <h4>Button 1:</h4>
+                  <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <label style="margin-right: 10px;">Pick Up Check:</label>
+                    <label class="switch">
+                      <input type="checkbox" id="pickupCheck1" name="pickupCheck1" onchange="updateButtonState(1)" />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <label style="margin-right: 10px;">Confirm Check:</label>
+                    <label class="switch">
+                      <input type="checkbox" id="confirmCheck1" name="confirmCheck1" onchange="updateButtonState(1)" />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+                <div id="button2" class="button-group">
+                  <h4>Button 2:</h4>
+                  <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <label style="margin-right: 10px;">Pick Up Check:</label>
+                    <label class="switch">
+                      <input type="checkbox" id="pickupCheck2" name="pickupCheck2" onchange="updateButtonState(2)" />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <label style="margin-right: 10px;">Confirm Check:</label>
+                    <label class="switch">
+                      <input type="checkbox" id="confirmCheck2" name="confirmCheck2" onchange="updateButtonState(2)" />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                  <button
+                  type="button"
+                  id="btnModeSave"
+                  class="save-button"
+                  onclick="saveSystemMode()"
+                  >
+                    Save
+                  </button>
+                </div>
+              </form>
+            </div>                                 
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

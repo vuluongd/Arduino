@@ -1,0 +1,354 @@
+/* General styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header styles */
+.header {
+  background-color: #0A1128;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Navigation menu styles */
+.nav-menu {
+  overflow: hidden;
+  background-color: #0A1128; /* Dark background color */
+}
+
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex; /* Display menu items horizontally */
+}
+
+.nav-menu ul li {
+  padding: 14px 20px; /* Padding adjusted for better spacing */
+}
+
+.nav-menu ul li a {
+  display: block;
+  color: #FEFCFB; /* White text color */
+  text-decoration: none;
+  padding: 14px 20px; /* Padding adjusted for better spacing */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for background and text color */
+  cursor: pointer; /* Change cursor to pointer */
+}
+
+.nav-menu ul li a:hover {
+  background-color: #1282A2; /* Darker background color on hover */
+  color: white; /* Text color on hover */
+}
+
+/* Main body and content styles */
+.main-body {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  background-color: white;
+}
+
+/* Content and form styles */
+.content {
+  display: none;
+}
+
+.content.active {
+  display: block;
+}
+
+.form-config-wifi {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-config-wifi h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-config-wifi h3 {
+  margin: 10px 0;
+}
+
+.form-config-wifi input {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+/* Button styles */
+.btn-submit {
+  display: block;
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-submit:hover {
+  background-color: #45a049;
+}
+
+/* Mode info styles */
+.mode-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.mode-info .mode-ap,
+.mode-info .mode-sta {
+  width: 48%;
+}
+
+.mode-ap,
+.mode-sta {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.mode-info p {
+  margin: 5px 0;
+}
+
+/* Switch styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px; /* Adjust as needed */
+  height: 20px;
+  vertical-align: middle; /* Ensures alignment with text */
+  margin-left: 10px; /* Adjust margin for spacing */
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #4CAF50;
+}
+
+input:checked + .slider:before {
+  transform: translateX(14px);
+}
+
+/* API form and response styles */
+#api-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+#api-form div {
+  margin-bottom: 10px;
+}
+
+#api-form label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+#api-form input,
+#api-form select,
+#api-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+#api-response {
+  margin-top: 20px;
+}
+
+#api-response h3 {
+  margin: 0 0 10px 0;
+}
+
+#api-response pre {
+  background-color: #f4f4f4;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Additional styles */
+.api-function {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #555;
+}
+
+.state-text {
+  margin-left: 10px; /* Adjust as needed */
+  color: #555; /* Text color */
+  font-size: 12px; /* Font size */
+}
+
+/* Position buttons and field styles */
+.position-buttons {
+  display: flex;
+  justify-content: center; /* Center buttons horizontally */
+  align-items: center; /* Center buttons vertically */
+  margin-top: 20px;
+}
+
+.position-buttons button {
+  background-color: #008CBA; /* Button background color */
+  color: white;
+  padding: 10px 20px; /* Padding adjusted for button size */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0 10px; /* Margin between buttons */
+}
+
+.position-buttons button:first-child {
+  margin-right: 20px; /* Right margin for the first button */
+}
+
+.position-buttons button:last-child {
+  margin-left: 20px; /* Left margin for the last button */
+}
+
+.position-buttons button:hover {
+  background-color: #0056b3; /* Darker background on hover */
+}
+
+.position-field {
+  display: flex;
+  justify-content: center; /* Center align buttons horizontally */
+  margin-top: 20px;
+}
+
+.position-field button {
+  background-color: #008CBA; /* Button background color */
+  color: white;
+  padding: 10px 20px; /* Padding adjusted for button size */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0 10px; /* Margin between buttons */
+}
+
+.position-field button:hover {
+  background-color: #0056b3; /* Darker background on hover */
+}
+
+/* Mode content and toggle styles */
+.mode-content {
+  display: none;
+}
+
+.mode-content.active {
+  display: block;
+}
+
+.centered-heading {
+  text-align: center;
+  margin-top: 50px; /* Adjust as needed for spacing */
+}
+
+.mode-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mode-button {
+  padding: 12px 24px;
+  font-size: 18px;
+  background-color: #008CBA;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.mode-button:hover {
+  background-color: #0056b3;
+}
+
+/* System mode content styles */
+#systemModeContent {
+  display: none;
+}
+
+#systemModeContent.active {
+  display: block;
+}
+
+/* LED styles */
+.led {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.led.on {
+  background-color: rgb(31, 189, 31);
+}
+
+.led.off {
+  background-color: rgb(185, 185, 185);
+}
